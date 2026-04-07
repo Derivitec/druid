@@ -17,105 +17,181 @@
   ~ under the License.
   -->
 
-[![Coverage Status](https://img.shields.io/codecov/c/gh/apache/druid?logo=codecov)](https://codecov.io/gh/apache/druid)
-[![Docker](https://img.shields.io/badge/container-docker-blue.svg?logo=docker)](https://hub.docker.com/r/apache/druid)
-[![Helm](https://img.shields.io/badge/helm-druid-5F90AB?logo=helm)](https://github.com/asdf2014/druid-helm)
-<!--- Following badges are disabled until they can be fixed: -->
-<!--- [![Inspections Status](https://img.shields.io/teamcity/http/teamcity.jetbrains.com/s/OpenSourceProjects_Druid_Inspections.svg?label=TeamCity%20inspections)](https://teamcity.jetbrains.com/viewType.html?buildTypeId=OpenSourceProjects_Druid_Inspections) -->
+# Derivitec Druid Fork
 
-| Workflow                             | Status                                                       |
-| :----------------------------------- | :----------------------------------------------------------- |
-| ⚙️ CodeQL Config                      | [![codeql-config](https://img.shields.io/github/actions/workflow/status/apache/druid/codeql-config.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/codeql-config.yml) |
-| 🔍 CodeQL                             | [![codeql](https://img.shields.io/github/actions/workflow/status/apache/druid/codeql.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/codeql.yml) |
-| 🕒 Cron Job ITS                       | [![cron-job-its](https://img.shields.io/github/actions/workflow/status/apache/druid/cron-job-its.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/cron-job-its.yml) |
-| 🏷️ Labeler                            | [![labeler](https://img.shields.io/github/actions/workflow/status/apache/druid/labeler.yml?logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/labeler.yml) |
-| ♻️ Reusable Revised ITS               | [![reusable-revised-its](https://img.shields.io/github/actions/workflow/status/apache/druid/reusable-revised-its.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/reusable-revised-its.yml) |
-| ♻️ Reusable Standard ITS              | [![reusable-standard-its](https://img.shields.io/github/actions/workflow/status/apache/druid/reusable-standard-its.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/reusable-standard-its.yml) |
-| 🔄 Revised ITS                        | [![revised-its](https://img.shields.io/github/actions/workflow/status/apache/druid/revised-its.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/revised-its.yml) |
-| 🔧 Standard ITS                       | [![standard-its](https://img.shields.io/github/actions/workflow/status/apache/druid/standard-its.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/standard-its.yml) |
-| 🛠️ Static Checks                      | [![static-checks](https://img.shields.io/github/actions/workflow/status/apache/druid/static-checks.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/static-checks.yml) |
-| 🧪 Unit and Integration Tests Unified | [![unit-and-integration-tests-unified](https://img.shields.io/github/actions/workflow/status/apache/druid/unit-and-integration-tests-unified.yml?branch=master&logo=github-actions&style=flat-square)](https://github.com/apache/druid/actions/workflows/unit-and-integration-tests-unified.yml) |
+This repository is Derivitec's fork of [Apache Druid](https://druid.apache.org/). It is a full product source tree, not a thin integration layer: it contains the query engine, indexing services, SQL layer, web console, packaging logic, extension modules, documentation, integration tests, and the Kubernetes operator.
 
----
+The intent of this README is to describe the repository itself: what it is for, how it is structured, what it produces, and where the ARM64-related container behavior lives.
 
-[![Website](https://img.shields.io/badge/Website-druid.apache.org-blue?style=flat-square&logo=apache-druid)](https://druid.apache.org/)
-[![Twitter](https://img.shields.io/badge/Twitter-%40druidio-blue?style=flat-square&logo=twitter)](https://twitter.com/druidio)
-[![Download](https://img.shields.io/badge/Download-Downloads_Page-blue?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj4KICA8cGF0aCBkPSJNNDQxLjkgMTY3LjNsLTE5LjgtMTkuOGMtNC43LTQuNy0xMi4zLTQuNy0xNyAwbC0xODIuMSAxODAuNy0xODEuMS0xODAuN2MtNC43LTQuNy0xMi4zLTQuNy0xNyAwbC0xOS44IDE5LjhjLTQuNyA0LjctNC43IDEyLjMgMCAxN2wyMDkuNCAyMDkuNGM0LjcgNC43IDEyLjMgNC43IDE3IDBsMjA5LjQtMjA5LjRjNC43LTQuNyA0LjctMTIuMyAwLTE3eiIvPgo8L3N2Zz4K)](https://druid.apache.org/downloads.html)
-[![Get Started](https://img.shields.io/badge/Get_Started-Getting_Started-blue?style=flat-square&logo=quicklook)](#getting-started)
-[![Documentation](https://img.shields.io/badge/Documentation-Design_Docs-blue?style=flat-square&logo=read-the-docs)](https://druid.apache.org/docs/latest/design/)
-[![Community](https://img.shields.io/badge/Community-Join_Us-blue?style=flat-square&logo=slack)](#community)
-[![Build](https://img.shields.io/badge/Build-Building_From_Source-blue?style=flat-square&logo=github-actions)](#building-from-source)
-[![Contribute](https://img.shields.io/badge/Contribute-How_to_Contribute-blue?style=flat-square&logo=github)](#contributing)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square&logo=apache)](#license)
+## Current State Snapshot (2026-04-07)
 
----
+| Item | Current state |
+| :--- | :--- |
+| Repository type | Full Apache Druid source monorepo fork |
+| Checked-out branch | `master` |
+| Maven version in `pom.xml` | `36.0.0-SNAPSHOT` |
+| Fork position | Local `HEAD` matches `derivitec/master` |
+| Upstream position | `origin/master` is 1 commit ahead of this checkout |
+| Working tree | Clean when this snapshot was taken |
+| Primary outputs | Release tarball, Docker image, web console bundle, extension artifacts, operator image/chart |
 
-## Apache Druid
+## What This Repository Is For
 
-Druid is a high performance real-time analytics database. Druid's main value add is to reduce time to insight and action.
+At a high level, this repository exists to do four things:
 
-Druid is designed for workflows where fast queries and ingest really matter. Druid excels at powering UIs, running operational (ad-hoc) queries, or handling high concurrency. Consider Druid as an open source alternative to data warehouses for a variety of use cases. The [design documentation](https://druid.apache.org/docs/latest/design/architecture.html) explains the key concepts.
+1. Build the Druid server-side runtime from source.
+2. Bundle the web console and extension set into a distributable release.
+3. Produce container images and Kubernetes operator assets for deployment.
+4. Carry documentation, examples, and test harnesses needed to operate and evolve the platform.
 
-### Getting started
+If you are reviewing this repository as part of a transaction or handover, the key point is that this is the build and packaging system for Druid itself. It is not merely environment-specific deployment manifests.
 
-You can get started with Druid with our [local](https://druid.apache.org/docs/latest/tutorials/quickstart.html) or [Docker](http://druid.apache.org/docs/latest/tutorials/docker.html) quickstart.
+## Repository Architecture
 
-Druid provides a rich set of APIs (via HTTP and [JDBC](https://druid.apache.org/docs/latest/querying/sql.html#jdbc)) for loading, managing, and querying your data.
-You can also interact with Druid via the built-in [web console](https://druid.apache.org/docs/latest/operations/web-console.html) (shown below).
+```mermaid
+flowchart LR
+  A["Core engine modules<br/>processing, server, indexing-service,<br/>indexing-hadoop, sql, multi-stage-query"] --> B["services<br/>assembled server runtime"]
+  C["web-console<br/>React / TypeScript UI"] --> D["distribution<br/>release assembly"]
+  E["extensions-core<br/>supported integrations"] --> D
+  F["extensions-contrib<br/>optional/community integrations"] --> D
+  G["cloud/*<br/>shared cloud support code"] --> D
+  B --> D
+  D --> H["Binary release tarball<br/>apache-druid-&lt;version&gt;-bin.tar.gz"]
+  H --> I["distribution/docker/Dockerfile<br/>container image build"]
+  J["druid-operator<br/>operator image + Helm chart"] --> K["Kubernetes deployment path"]
+  L["docs, website, examples"] --> M["Human documentation and tutorials"]
+  N["integration-tests, embedded-tests,<br/>quidem-ut, benchmarks"] --> O["Verification and performance coverage"]
+```
 
-#### Load data
+## Runtime Topology Implemented By This Source Tree
 
-[![data loader Kafka](https://user-images.githubusercontent.com/177816/65819337-054eac80-e1d0-11e9-8842-97b92d8c6159.gif)](https://druid.apache.org/docs/latest/ingestion/index.html)
+The repository builds the standard Druid distributed runtime. The exact deployment shape varies by environment, but the logical architecture is:
 
-Load [streaming](https://druid.apache.org/docs/latest/ingestion/index.html#streaming) and [batch](https://druid.apache.org/docs/latest/ingestion/index.html#batch) data using a point-and-click wizard to guide you through ingestion setup. Monitor one off tasks and ingestion supervisors.
+```mermaid
+flowchart TB
+  U["Users / applications"] --> R["Router / Web console"]
+  R --> B["Broker<br/>query routing"]
+  B --> H["Historical<br/>segment serving"]
+  B --> M["Middle Manager / Indexer<br/>task execution"]
+  B --> Q["MSQ tasks<br/>distributed SQL ingestion/query work"]
+  C["Coordinator / Overlord"] --> H
+  C --> M
+  C --> Q
+  M --> K["Streaming / batch inputs"]
+  Q --> K
+  H --> S["Deep storage"]
+  M --> S
+  Q --> S
+  C --> Z["Metadata store"]
+  B --> Z
+  H --> Z
+  M --> Z
+```
 
-#### Manage the cluster
+## Top-Level Repository Guide
 
-[![management](https://user-images.githubusercontent.com/177816/65819338-08499d00-e1d0-11e9-80fe-faee9e9468cb.gif)](https://druid.apache.org/docs/latest/ingestion/data-management.html)
+| Path | Purpose |
+| :--- | :--- |
+| `processing/` | Core query/data-processing primitives and low-level execution code |
+| `server/` | Server framework, query stack, coordination internals, APIs, and runtime wiring |
+| `indexing-service/` | Native ingestion task execution and indexing infrastructure |
+| `indexing-hadoop/` | Hadoop-based batch indexing support |
+| `multi-stage-query/` | Multi-stage query engine for distributed SQL ingestion and execution |
+| `sql/` | Druid SQL planner, parser integration, and SQL execution layer |
+| `services/` | Aggregated runnable server distribution built from the main Java modules |
+| `web-console/` | React/TypeScript administrative UI bundled into the product distribution |
+| `extensions-core/` | First-party/supported extensions such as Kafka, Kinesis, S3, security, and metadata stores |
+| `extensions-contrib/` | Optional and community-contributed extensions |
+| `cloud/` | Shared cloud integration code used by extensions |
+| `distribution/` | Release assembly, dependency bundling, scripts, and Docker packaging |
+| `druid-operator/` | Kubernetes operator, chart, manifests, and operator build tooling |
+| `docs/` | Product documentation in Markdown/MDX |
+| `website/` | Documentation site build assets |
+| `examples/` | Quickstarts, sample configurations, and tutorial assets |
+| `integration-tests/`, `embedded-tests/`, `quidem-ut/` | Automated validation suites |
+| `benchmarks/` | Benchmark harnesses |
+| `dev/`, `codestyle/`, `hooks/` | Developer tooling, style configuration, and local workflow support |
 
-Manage your cluster with ease. Get a view of your [datasources](https://druid.apache.org/docs/latest/design/architecture.html), [segments](https://druid.apache.org/docs/latest/design/segments.html), [ingestion tasks](https://druid.apache.org/docs/latest/ingestion/tasks.html), and [services](https://druid.apache.org/docs/latest/design/processes.html) from one convenient location. All powered by [SQL systems tables](https://druid.apache.org/docs/latest/querying/sql.html#metadata-tables), allowing you to see the underlying query for each view.
+## Build and Packaging Flow
 
-#### Issue queries
+### Source Build
 
-[![query view combo](https://user-images.githubusercontent.com/177816/65819341-0c75ba80-e1d0-11e9-9730-0f2d084defcc.gif)](https://druid.apache.org/docs/latest/querying/sql.html)
+The main build is Maven-based. The root `pom.xml` is the aggregator for the full monorepo and currently declares version `36.0.0-SNAPSHOT`.
 
-Use the built-in query workbench to prototype [DruidSQL](https://druid.apache.org/docs/latest/querying/sql.html) and [native](https://druid.apache.org/docs/latest/querying/querying.html) queries or connect one of the [many tools](https://druid.apache.org/libraries.html) that help you make the most out of Druid.
+Typical source build:
 
-### Documentation
+```bash
+mvn clean install -Pdist,bundle-contrib-exts -DskipTests
+```
 
-See the [latest documentation](https://druid.apache.org/docs/latest/) for the documentation for the current official release. If you need information on a previous release, you can browse [previous releases documentation](https://druid.apache.org/docs/).
+Notes:
 
-Make documentation and tutorials updates in [`/docs`](https://github.com/apache/druid/tree/master/docs) using [Markdown](https://www.markdownguide.org/) or extended Markdown [(MDX)](https://mdxjs.com/). Then, open a pull request.
+- JDK 11 or JDK 17 is required to build Druid.
+- The `distribution/` module assembles the binary release and bundles the web console.
+- The release tarball is emitted under `distribution/target/` as `apache-druid-<version>-bin.tar.gz`.
 
-To build the site locally, you need Node 18 or higher and to install Docusaurus 3 with `npm|yarn install`  in the `website` directory. Then you can run `npm|yarn start` to launch a local build of the docs.
+### Docker Image Build
 
-If you're looking to update non-doc pages like Use Cases, those files are in the [`druid-website-src`](https://github.com/apache/druid-website-src/tree/master) repo.
+The main container build lives in [`distribution/docker/Dockerfile`](distribution/docker/Dockerfile). The Docker build can either:
 
-For more information, see the [README in the `./website` directory](./website/README.md).
+- build the release tarball inside Docker, or
+- consume a tarball that was built beforehand with Maven.
 
-### Community
+Typical image build:
 
-Visit the official project [community](https://druid.apache.org/community/) page to read about getting involved in contributing to Apache Druid, and how we help one another use and operate Druid.
+```bash
+DOCKER_BUILDKIT=1 docker build -t apache/druid:tag -f distribution/docker/Dockerfile .
+```
 
-* Druid users can find help in the [`druid-user`](https://groups.google.com/forum/#!forum/druid-user) mailing list on Google Groups, and have more technical conversations in `#troubleshooting` on Slack.
-* Druid development discussions take place in the [`druid-dev`](https://lists.apache.org/list.html?dev@druid.apache.org) mailing list ([dev@druid.apache.org](https://lists.apache.org/list.html?dev@druid.apache.org)).  Subscribe by emailing [dev-subscribe@druid.apache.org](mailto:dev-subscribe@druid.apache.org).  For live conversations, join the `#dev` channel on Slack.
+### ARM64 / Apple Silicon Behavior
 
-Check out the official [community](https://druid.apache.org/community/) page for details of how to join the community Slack channels.
+This repository does include ARM64-aware container packaging, but the behavior is important to understand precisely:
 
-Find articles written by community members and a calendar of upcoming events on the [project site](https://druid.apache.org/) - contribute your own events and articles by submitting a PR in the [`apache/druid-website-src`](https://github.com/apache/druid-website-src/tree/master/_data) repository.
+- The Docker builder stage is explicitly pinned to `linux/amd64`.
+- The reason is documented in the Dockerfile itself: building the full distribution inside Docker on ARM64 is avoided because of a web-console dependency issue.
+- The final runtime image is still architecture-aware and selects the correct static `bash` binary for `amd64` or `arm64`.
+- The documented Apple Silicon workflow is therefore:
 
-### Building from source
+```bash
+mvn clean package -DskipTests -Pdist
+DOCKER_BUILDKIT=1 docker build \
+  -t apache/druid:tag \
+  -f distribution/docker/Dockerfile \
+  --build-arg BUILD_FROM_SOURCE=false .
+```
 
-Please note that JDK 11 or JDK 17 is required to build Druid.
+So the repo currently supports ARM64 as a deployment target for the final image, while the in-Docker source-build stage remains intentionally `amd64`.
 
-See the latest [build guide](https://druid.apache.org/docs/latest/development/build.html) for instructions on building Apache Druid from source.
+## Distribution Boundaries
 
-### Contributing
+From an ownership and maintenance perspective, the main deliverables produced from this repository are:
 
-Please follow the [community guidelines](https://druid.apache.org/community/) for contributing.
+- Java server artifacts for the Druid runtime.
+- Bundled release tarballs.
+- Docker images assembled from the release tarball.
+- Web console static assets embedded in the distribution.
+- Extension artifacts and dependency bundles.
+- Kubernetes operator images and Helm/chart assets.
 
-For instructions on setting up IntelliJ [dev/intellij-setup.md](dev/intellij-setup.md)
+## Fork Positioning
 
-### License
+As checked on `2026-04-07`:
 
-[Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0)
+- local `HEAD` matches `derivitec/master`
+- upstream `origin/master` is 1 commit ahead
+
+That means this checkout is very close to current upstream Apache Druid, but it is not identical to the latest upstream `master`.
+
+## Files Worth Reading First
+
+For a new maintainer or buyer, the fastest orientation path is:
+
+1. `pom.xml` for the module map and version line.
+2. `distribution/pom.xml` for release assembly behavior.
+3. `distribution/docker/Dockerfile` and `distribution/docker/README.md` for container packaging, including ARM64 handling.
+4. `druid-operator/README.md` if Kubernetes operation is in scope.
+5. `docs/` for product-level operational and architectural documentation.
+
+## License
+
+This repository remains Apache 2.0 licensed under the Apache Druid project lineage. See `LICENSE`, `NOTICE`, and `README.BINARY` for the applicable source and binary distribution notices.
